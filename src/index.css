@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 215 60% 10%;
+    --foreground: 45 100% 85%;
+
+    --card: 215 55% 15%;
+    --card-foreground: 45 100% 85%;
+
+    --popover: 215 55% 15%;
+    --popover-foreground: 45 100% 85%;
+
+    --primary: 45 100% 60%;
+    --primary-foreground: 215 60% 10%;
+
+    --secondary: 220 10% 65%;
+    --secondary-foreground: 215 60% 10%;
+
+    --muted: 215 50% 20%;
+    --muted-foreground: 220 10% 70%;
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 215 60% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 40% 25%;
+    --input: 215 40% 25%;
+    --ring: 45 100% 60%;
+
+    --radius: 0.5rem;
+
+    --lamp-glow: 45 100% 50%;
+    --lamp-shade: 220 10% 65%;
+    --lamp-base: 220 20% 20%;
+    --romantic-text: 45 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: radial-gradient(ellipse at center, hsl(215 55% 15%), hsl(215 60% 10%));
+    min-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .glow-effect {
+    filter: drop-shadow(0 0 20px hsl(var(--lamp-glow) / 0.5))
+            drop-shadow(0 0 40px hsl(var(--lamp-glow) / 0.3))
+            drop-shadow(0 0 60px hsl(var(--lamp-glow) / 0.2));
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--lamp-glow) / 0.8),
+                 0 0 20px hsl(var(--lamp-glow) / 0.5),
+                 0 0 30px hsl(var(--lamp-glow) / 0.3);
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
